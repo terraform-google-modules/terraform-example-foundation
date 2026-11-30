@@ -53,7 +53,7 @@ module "app_infra_cloudbuild_project" {
 
   billing_budget_available = var.billing_budget_available
 
-  activate_apis = compact([
+  activate_apis = distinct(concat(compact([
     "cloudbuild.googleapis.com",
     "sourcerepo.googleapis.com",
     "cloudkms.googleapis.com",
@@ -61,7 +61,7 @@ module "app_infra_cloudbuild_project" {
     "artifactregistry.googleapis.com",
     "cloudresourcemanager.googleapis.com",
     var.enable_confidential_space ? "confidentialcomputing.googleapis.com" : ""
-  ])
+  ]), var.activate_apis))
   # Metadata
   project_suffix    = "infra-pipeline"
   application_name  = "app-infra-pipelines"

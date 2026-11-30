@@ -38,4 +38,5 @@ module "app_infra_pipeline" {
   enable_confidential_space          = var.enable_confidential_space
   billing_budget_available           = try(local.available_universe_services.billing_budget, true)
   universe_prefix                    = local.universe_prefix
+  activate_apis                      = var.activate_apis
 }

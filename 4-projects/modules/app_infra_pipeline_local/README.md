@@ -13,6 +13,7 @@ This module implements the Local deployment pipeline for Step 5 (`5-app-infra`).
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | access\_context\_manager\_policy\_id | Access Context Manager Policy ID. | `string` | `""` | no |
+| activate\_apis | Additional APIs to enable in the App Infra project | `list(string)` | `[]` | no |
 | app\_infra\_repos | A list of repositories / workloads to create pipelines for. | `list(string)` | n/a | yes |
 | billing\_account | The ID of the billing account to associate projects with. | `string` | n/a | yes |
 | billing\_budget\_available | Indicate that billing budget API is available. | `bool` | `true` | no |

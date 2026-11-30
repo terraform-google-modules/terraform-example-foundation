@@ -42,6 +42,7 @@ To switch runner type across stages, execute:
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| activate\_apis | Additional APIs to enable in the App Infra project | `list(string)` | `[]` | no |
 | allowed\_audiences | Workload Identity Pool Provider allowed audiences. | `list(string)` | `[]` | no |
 | bucket\_prefix | Name prefix to use for state bucket created. | `string` | `"bkt"` | no |
 | default\_region | Default region to create resources where applicable. | `string` | `"us-central1"` | no |

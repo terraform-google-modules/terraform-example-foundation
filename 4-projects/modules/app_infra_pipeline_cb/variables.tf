@@ -137,3 +137,9 @@ variable "billing_budget_available" {
   default     = true
   nullable    = false
 }
+
+variable "activate_apis" {
+  description = "Additional APIs to enable in the App Infra project"
+  type        = list(string)
+  default     = []
+}

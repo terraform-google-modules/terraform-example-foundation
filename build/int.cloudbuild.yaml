@@ -172,6 +172,7 @@ options:
   - 'TF_VAR_domain_to_allow=test.blueprints.joonix.net'
   - 'TF_VAR_domain=test.blueprints.joonix.net.'
   - 'TF_VAR_instance_region=us-central1'
+  - 'TF_VAR_branch_name=$BRANCH_NAME'
   - 'TF_IN_AUTOMATION=true'
 substitutions:
   _DOCKER_IMAGE_DEVELOPER_TOOLS: 'cft/developer-tools'

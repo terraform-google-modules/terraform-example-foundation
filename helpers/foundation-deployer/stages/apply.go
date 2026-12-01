@@ -15,6 +15,7 @@
 package stages
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
@@ -181,12 +182,13 @@ func DeployBootstrapStage(t testing.TB, s steps.Steps, tfvars GlobalTFVars, c Co
 	}
 
 	// read bootstrap outputs
-	defaultRegion := terraform.OutputMap(t, options, "common_config")["default_region"]
-	backendBucket := terraform.Output(t, options, "gcs_bucket_tfstate")
-	backendBucketProjects := terraform.Output(t, options, "projects_gcs_bucket_tfstate")
-	UniverseDomain := terraform.OutputMap(t, options, "common_config")["universe_domain"]
-	PkgDevDomain := terraform.OutputMap(t, options, "common_config")["pkg_dev_domain"]
-	EnableGcrDnsStr := terraform.OutputMap(t, options, "common_config")["enable_gcr_dns"]
+	ctx := context.Background()
+	defaultRegion := terraform.OutputMapContext(t, ctx, options, "common_config")["default_region"]
+	backendBucket := terraform.OutputContext(t, ctx, options, "gcs_bucket_tfstate")
+	backendBucketProjects := terraform.OutputContext(t, ctx, options, "projects_gcs_bucket_tfstate")
+	UniverseDomain := terraform.OutputMapContext(t, ctx, options, "common_config")["universe_domain"]
+	PkgDevDomain := terraform.OutputMapContext(t, ctx, options, "common_config")["pkg_dev_domain"]
+	EnableGcrDnsStr := terraform.OutputMapContext(t, ctx, options, "common_config")["enable_gcr_dns"]
 	EnableGcrDns, err := strconv.ParseBool(EnableGcrDnsStr)
 	if err != nil {
 		return err
@@ -210,7 +212,7 @@ func DeployBootstrapStage(t testing.TB, s steps.Steps, tfvars GlobalTFVars, c Co
 		if err != nil {
 			return err
 		}
-		_, err := terraform.InitE(t, options)
+		_, err := terraform.InitContextE(t, ctx, options)
 		return err
 	})
 	if err != nil {
@@ -268,7 +270,7 @@ func DeployBootstrapStage(t testing.TB, s steps.Steps, tfvars GlobalTFVars, c Co
 	gcpBootstrapPath := filepath.Join(c.CheckoutPath, BootstrapRepo)
 
 	if tfvars.BuildType == BuildTypeCBCSR {
-		cbProjectID = terraform.Output(t, options, "cloudbuild_project_id")
+		cbProjectID = terraform.OutputContext(t, context.Background(), options, "cloudbuild_project_id")
 
 		msg.PrintBuildMsg(cbProjectID, defaultRegion, c.DisablePrompt)
 
@@ -367,7 +369,7 @@ func DeployBootstrapStage(t testing.TB, s steps.Steps, tfvars GlobalTFVars, c Co
 			TimeBetweenRetries:       TimeBetweenErrorRetries,
 			EnvVars:                  envVars,
 		}
-		_, err := terraform.InitE(t, options)
+		_, err := terraform.InitContextE(t, context.Background(), options)
 		return err
 	})
 	if err != nil {
@@ -1295,15 +1297,16 @@ func runTerraformLocal(t testing.TB, options *terraform.Options, serviceAccount 
 		}
 	}
 
-	if _, err := terraform.InitE(t, options); err != nil {
+	ctx := context.Background()
+	if _, err := terraform.InitContextE(t, ctx, options); err != nil {
 		return err
 	}
-	if _, err := terraform.PlanE(t, options); err != nil {
+	if _, err := terraform.PlanContextE(t, ctx, options); err != nil {
 		return err
 	}
 
 	if doApply {
-		if _, err := terraform.ApplyE(t, options); err != nil {
+		if _, err := terraform.ApplyContextE(t, ctx, options); err != nil {
 			return err
 		}
 	}

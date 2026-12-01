@@ -62,7 +62,7 @@ func TestEnvs(t *testing.T) {
 
 			envs := tft.NewTFBlueprintTest(t,
 				tft.WithTFDir(fmt.Sprintf("../../../2-environments/envs/%s", envName)),
-				tft.WithRetryableTerraformErrors(testutils.RetryableTransientErrors, 1, 2*time.Minute),
+				tft.WithRetryableTerraformErrors(testutils.RetryableTransientErrors, 6, 2*time.Minute),
 				tft.WithVars(vars),
 				tft.WithBackendConfig(backendConfig),
 			)

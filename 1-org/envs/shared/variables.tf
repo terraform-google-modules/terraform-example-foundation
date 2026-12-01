@@ -408,7 +408,7 @@ variable "projects_sleep_duration" {
 variable "kms_iam_sleep_duration" {
   description = "The duration to wait for KMS and Cloud Function IAM bindings to propagate (e.g., 60s, 2m)."
   type        = string
-  default     = "60s"
+  default     = "120s"
 }
 
 variable "bucket_sleep_duration" {
@@ -433,4 +433,10 @@ variable "production_only_deploy" {
   description = "If true, only the production environment will be deployed, development and nonproduction will be skipped."
   type        = bool
   default     = false
+}
+
+variable "app_infra_target_project_numbers" {
+  description = "List of target GCP project numbers to be added to VPC-SC ingress rules, allowing the App Infra pipeline to provision and manage resources within them."
+  type        = list(string)
+  default     = []
 }

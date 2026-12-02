@@ -133,3 +133,8 @@ output "ncc_hub_uri" {
   value       = module.env.ncc_hub_uri
   description = "The NCC Hub ID"
 }
+
+output "env_folder" {
+  description = "The environment folder created for the Business Unit."
+  value       = module.env.env_folder
+}

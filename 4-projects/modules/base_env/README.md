@@ -43,6 +43,7 @@
 | confidential\_space\_project | Confidential Space project id. |
 | confidential\_space\_project\_number | Confidential Space project number. |
 | confidential\_space\_workload\_sa | Workload Service Account for confidential space |
+| env\_folder | The environment folder created for the Business Unit. |
 | floating\_project | Project sample floating project. |
 | floating\_project\_number | Project number sample floating project. |
 | iap\_firewall\_tags | The security tags created for IAP (SSH and RDP) firewall rules and to be used on the VM created on step 5-app-infra on the peering network project. |

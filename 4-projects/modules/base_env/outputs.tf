@@ -131,3 +131,8 @@ output "ncc_hub_uri" {
   value       = local.ncc_hub_uri
   description = "The NCC Hub ID"
 }
+
+output "env_folder" {
+  description = "The environment folder created for the Business Unit."
+  value       = google_folder.env_business_unit.folder_id
+}

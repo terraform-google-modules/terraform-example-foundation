@@ -115,8 +115,8 @@ output "project_deletion_policy" {
   value       = "DELETE"
 }
 
-variable "folder_deletion_protection" {
-  description = "Prevent Terraform from destroying or recreating the folder. Set to `false` during integrated tests so that folders can be destroyed."
-  type        = bool
-  default     = false
+
+output "enable_confidential_space" {
+  description = "Used to enable deployment of the Confidential Space VM only in the Release Pull Request"
+  value       = (var.branch_name == "release-please--branches--main") ? true : false
 }

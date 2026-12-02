@@ -37,3 +37,14 @@ variable "example_foundations_mode" {
 variable "domain_to_allow" {
   description = "The test domain_to_allow allow users from in IAM."
 }
+
+variable "folder_deletion_protection" {
+  description = "Prevent Terraform from destroying or recreating the folder. Set to `false` during integrated tests so that folders can be destroyed."
+  type        = bool
+  default     = false
+}
+
+variable "branch_name" {
+  type        = string
+  description = "The branch starting the build."
+}

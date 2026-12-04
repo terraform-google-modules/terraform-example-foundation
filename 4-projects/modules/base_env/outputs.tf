@@ -14,6 +14,11 @@
  * limitations under the License.
  */
 
+output "org_id" {
+  description = "Organization ID."
+  value       = local.org_id
+}
+
 output "floating_project" {
   description = "Project sample floating project."
   value       = module.floating_project.project_id
@@ -142,4 +147,9 @@ output "ncc_spoke_group" {
 output "ncc_hub_uri" {
   value       = local.ncc_hub_uri
   description = "The NCC Hub ID"
+}
+
+output "env_folder" {
+  description = "The environment folder created for the Business Unit."
+  value       = google_folder.env_business_unit.folder_id
 }

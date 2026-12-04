@@ -50,6 +50,7 @@
 | confidential\_space\_project\_number | Confidential Space project number. |
 | confidential\_space\_subnetwork\_self\_link | The subnetwork self link of the Confidential Space dedicated network. |
 | confidential\_space\_workload\_sa | Workload Service Account for confidential space |
+| env\_folder | The environment folder created for the Business Unit. |
 | floating\_project | Project sample floating project. |
 | floating\_project\_number | Project number sample floating project. |
 | iap\_firewall\_tags | The security tags created for IAP (SSH and RDP) firewall rules and to be used on the VM created on step 5-app-infra on the peering network project. |
@@ -57,6 +58,7 @@
 | keys | List of created key names. |
 | ncc\_hub\_uri | The NCC Hub ID |
 | ncc\_spoke\_group | The NCC group to be used by spokes |
+| org\_id | Organization ID. |
 | peering\_complete | Output to be used as a module dependency. |
 | peering\_network | Peer network peering resource. |
 | peering\_project | Project sample peering project id. |

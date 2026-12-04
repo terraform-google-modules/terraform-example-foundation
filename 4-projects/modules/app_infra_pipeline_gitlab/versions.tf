@@ -29,7 +29,7 @@ terraform {
     }
     gitlab = {
       source  = "gitlabhq/gitlab"
-      version = "~> 18.6"
+      version = "~> 19.0"
     }
     random = {
       source = "hashicorp/random"

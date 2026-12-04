@@ -24,7 +24,7 @@ import (
 	"github.com/mitchellh/go-testing-interface"
 	"github.com/terraform-google-modules/terraform-example-foundation/helpers/foundation-deployer/utils"
 
-	gitlab "gitlab.com/gitlab-org/api/client-go"
+	gitlab "gitlab.com/gitlab-org/api/client-go/v3"
 )
 
 const (
@@ -43,7 +43,7 @@ const (
 )
 
 type GL struct {
-	TriggerNewBuild func(t testing.TB, ctx context.Context, owner, project, token string, jobID int) (int, string, error)
+	TriggerNewBuild func(t testing.TB, ctx context.Context, owner, project, token string, jobID int64) (int64, string, error)
 	sleepTime       time.Duration
 }
 
@@ -56,7 +56,7 @@ func NewGL() GL {
 }
 
 // triggerNewBuild triggers a new job execution
-func triggerNewBuild(t testing.TB, ctx context.Context, owner, project, token string, jobID int) (int, string, error) {
+func triggerNewBuild(t testing.TB, ctx context.Context, owner, project, token string, jobID int64) (int64, string, error) {
 
 	git, err := gitlab.NewClient(token)
 	if err != nil {
@@ -78,7 +78,7 @@ func triggerNewBuild(t testing.TB, ctx context.Context, owner, project, token st
 }
 
 // GetLastJobStatusForSHA finds the latest job associated with a specific commit SHA
-func (g GL) GetLastJobStatusForSHA(t testing.TB, ctx context.Context, owner, project, token, sha string) (string, int, error) {
+func (g GL) GetLastJobStatusForSHA(t testing.TB, ctx context.Context, owner, project, token, sha string) (string, int64, error) {
 	git, err := gitlab.NewClient(token)
 	if err != nil {
 		return "", 0, fmt.Errorf("failed to create client: %v", err)
@@ -130,7 +130,7 @@ func (g GL) GetLastJobStatusForSHA(t testing.TB, ctx context.Context, owner, pro
 }
 
 // GetJobLogs returns the execution logs of a given job
-func (g GL) GetJobLogs(t testing.TB, ctx context.Context, owner, project, token string, jobID int) (string, error) {
+func (g GL) GetJobLogs(t testing.TB, ctx context.Context, owner, project, token string, jobID int64) (string, error) {
 	git, err := gitlab.NewClient(token)
 	if err != nil {
 		return "", fmt.Errorf("failed to create client: %v", err)
@@ -154,7 +154,7 @@ func (g GL) GetJobLogs(t testing.TB, ctx context.Context, owner, project, token 
 }
 
 // GetJobStatus returns the status of a given gob
-func (g GL) GetJobStatus(t testing.TB, ctx context.Context, owner, project, token string, jobID int) (string, error) {
+func (g GL) GetJobStatus(t testing.TB, ctx context.Context, owner, project, token string, jobID int64) (string, error) {
 	git, err := gitlab.NewClient(token)
 	if err != nil {
 		return "", fmt.Errorf("failed to create client: %v", err)
@@ -169,7 +169,7 @@ func (g GL) GetJobStatus(t testing.TB, ctx context.Context, owner, project, toke
 }
 
 // GetFinalJobStatus return the final state of a running job
-func (g GL) GetFinalJobStatus(t testing.TB, ctx context.Context, owner, project, token string, jobID int, maxBuildRetry int) (string, error) {
+func (g GL) GetFinalJobStatus(t testing.TB, ctx context.Context, owner, project, token string, jobID int64, maxBuildRetry int) (string, error) {
 	var status string
 	var err error
 	count := 0
@@ -199,7 +199,7 @@ func (g GL) GetFinalJobStatus(t testing.TB, ctx context.Context, owner, project,
 // WaitBuildSuccess waits for the current job in a project to finish.
 func (g GL) WaitBuildSuccess(t testing.TB, owner, project, token, commitSha, failureMsg string, maxBuildRetry, maxErrorRetries int, timeBetweenErrorRetries time.Duration) error {
 	var status string
-	var jobID int
+	var jobID int64
 	var err error
 
 	// wait for the new job to be created and appear in the API results
@@ -292,7 +292,7 @@ func (g GL) AddProjectsToJobTokenScope(t testing.TB, owner, cicdProject, token s
 }
 
 // getProjectIDByPath returns the ID or a project given its path
-func getProjectIDByPath(git *gitlab.Client, ctx context.Context, projectPath string) (int, error) {
+func getProjectIDByPath(git *gitlab.Client, ctx context.Context, projectPath string) (int64, error) {
 	project, _, err := git.Projects.GetProject(projectPath, nil, gitlab.WithContext(ctx))
 	if err != nil {
 		return 0, fmt.Errorf("failed to get project '%s': %w", projectPath, err)

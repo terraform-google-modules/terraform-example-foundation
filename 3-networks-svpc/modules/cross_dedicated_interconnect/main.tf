@@ -25,7 +25,7 @@ locals {
 
 module "interconnect_attachments" {
   source  = "terraform-google-modules/cloud-router/google//modules/interconnect_attachment"
-  version = "~> 9.0"
+  version = "~> 9.1"
 
   for_each = var.cross_cloud_config.attachments
 

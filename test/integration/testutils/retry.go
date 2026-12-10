@@ -51,5 +51,11 @@ var (
 
 		// Error 400: The eTag provided {} does not match the eTag of the current version of the Access Policy, which is {}.
 		".*Error 400: The eTag provided.*does not match the eTag of the current version of the Access Policy, which is.*": "Conflict during Access Policy configuration.",
+
+		// Error code 13 during the creation of a Network Connectivity Center Spoke.
+		".*Error waiting.*Creating Spoke.*Error code 13.*": "Internal error creating Spoke.",
+
+		// Service Usage is eventually consistent: deleted resources can still block disabling an API.
+		".*Error 400: Resources are found when disabling service.*": "Service still has resources being deleted.",
 	}
 )

@@ -15,6 +15,7 @@
 package stages
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -69,7 +70,7 @@ func forceBackendMigration(t testing.TB, repo, groupUnit, env string, c CommonCo
 			TimeBetweenRetries:       TimeBetweenErrorRetries,
 			EnvVars:                  envVars,
 		}
-		_, err := terraform.InitE(t, options)
+		_, err := terraform.InitContextE(t, context.Background(), options)
 		if err != nil {
 			return err
 		}
@@ -82,7 +83,7 @@ func forceBackendMigration(t testing.TB, repo, groupUnit, env string, c CommonCo
 			return err
 		}
 		options.MigrateState = true
-		_, err = terraform.InitE(t, options)
+		_, err = terraform.InitContextE(t, context.Background(), options)
 		if err != nil {
 			return err
 		}
@@ -233,10 +234,11 @@ func destroyEnv(t testing.TB, options *terraform.Options, serviceAccount string)
 		}
 	}
 
-	if _, err := terraform.InitE(t, options); err != nil {
+	ctx := context.Background()
+	if _, err := terraform.InitContextE(t, ctx, options); err != nil {
 		return err
 	}
-	if _, err := terraform.DestroyE(t, options); err != nil {
+	if _, err := terraform.DestroyContextE(t, ctx, options); err != nil {
 		return err
 	}
 

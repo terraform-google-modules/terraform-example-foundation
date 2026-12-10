@@ -20,7 +20,7 @@ terraform {
 
     google = {
       source  = "hashicorp/google"
-      version = ">= 4.3.0, < 8.0"
+      version = ">= 4.3.0, < 9"
     }
 
     kubernetes = {
@@ -38,4 +38,3 @@ terraform {
     module_name = "blueprints/terraform/terraform-google-tf-cloud-agents:tfc-agent-gke/v7.0.0"
   }
 }
-

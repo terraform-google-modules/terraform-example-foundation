@@ -20,12 +20,12 @@ terraform {
     google = {
       // version 6.26.0 removed because of the bug https://github.com/hashicorp/terraform-provider-google/issues/21950
       source  = "hashicorp/google"
-      version = ">= 3.50, != 6.26.0, != 6.27.0, < 8.0"
+      version = ">= 3.50, != 6.26.0, != 6.27.0, < 9"
     }
     google-beta = {
       // version 6.26.0 removed because of the bug https://github.com/hashicorp/terraform-provider-google/issues/21950
       source  = "hashicorp/google-beta"
-      version = ">= 3.50, != 6.26.0, != 6.27.0, < 8.0"
+      version = ">= 3.50, != 6.26.0, != 6.27.0, < 9"
     }
     random = {
       source = "hashicorp/random"

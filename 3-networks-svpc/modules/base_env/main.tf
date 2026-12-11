@@ -124,7 +124,7 @@ data "google_compute_network" "vpc_dns_hub" {
 *****************************************/
 module "shared_vpc" {
   source  = "terraform-google-modules/network/google//modules/foundation/network"
-  version = "~> 18.3"
+  version = "~> 18.4"
 
   project_id                 = local.shared_vpc_project_id
   vpc_name                   = "svpc"

@@ -99,7 +99,7 @@ resource "random_string" "suffix" {
 
 module "gh_oidc" {
   source  = "terraform-google-modules/github-actions-runners/google//modules/gh-oidc"
-  version = "~> 5.1"
+  version = "~> 6.0"
 
   project_id          = module.app_infra_project.project_id
   pool_id             = "app-infra-pool-${random_string.suffix.result}"

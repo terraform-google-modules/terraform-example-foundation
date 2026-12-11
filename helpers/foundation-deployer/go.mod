@@ -12,8 +12,8 @@ require (
 	github.com/mitchellh/go-testing-interface v1.14.2-0.20210821155943-2d9075ca8770
 	github.com/stretchr/testify v1.12.1
 	github.com/terraform-google-modules/terraform-example-foundation/test/integration v0.0.0-20261022180513-48cbcc881441
-	github.com/tidwall/gjson v1.20.6
-	gitlab.com/gitlab-org/api/client-go/v3 v3.57.0
+	github.com/tidwall/gjson v1.21.0
+	gitlab.com/gitlab-org/api/client-go/v3 v3.61.0
 	google.golang.org/api v0.317.0
 )
 
@@ -57,7 +57,7 @@ require (
 	github.com/hashicorp/go-version v1.9.0 // indirect
 	github.com/hashicorp/terraform-json v0.29.0 // indirect
 	github.com/jinzhu/copier v0.4.0 // indirect
-	github.com/klauspost/compress v1.18.7 // indirect
+	github.com/klauspost/compress v1.20.2 // indirect
 	github.com/mattn/go-shellwords v1.0.16 // indirect
 	github.com/mattn/go-zglob v0.0.4 // indirect
 	github.com/mitchellh/go-homedir v1.1.0 // indirect

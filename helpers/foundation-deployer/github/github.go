@@ -22,7 +22,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/google/go-github/v58/github"
+	"github.com/google/go-github/v93/github"
 	"github.com/mitchellh/go-testing-interface"
 
 	"github.com/terraform-google-modules/terraform-example-foundation/helpers/foundation-deployer/utils"
@@ -62,7 +62,10 @@ func NewGH() GH {
 func triggerNewBuild(t testing.TB, ctx context.Context, owner, repo, token, commitSha string, runID int64) (int64, string, string, error) {
 	ts := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
 	tc := oauth2.NewClient(ctx, ts)
-	client := github.NewClient(tc)
+	client, err := github.NewClient(github.WithHTTPClient(tc))
+	if err != nil {
+		return 0, "", "", fmt.Errorf("failed to create github client: %w", err)
+	}
 
 	resp, err := client.Actions.RerunWorkflowByID(ctx, owner, repo, runID)
 	if err != nil {
@@ -122,7 +125,10 @@ func triggerNewBuild(t testing.TB, ctx context.Context, owner, repo, token, comm
 func (g GH) GetLastActionState(t testing.TB, ctx context.Context, owner, repo, token, commitSha string) (int64, string, string, error) {
 	ts := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
 	tc := oauth2.NewClient(ctx, ts)
-	client := github.NewClient(tc)
+	client, err := github.NewClient(github.WithHTTPClient(tc))
+	if err != nil {
+		return 0, "", "", fmt.Errorf("failed to create github client: %w", err)
+	}
 
 	opts := &github.ListWorkflowRunsOptions{
 		HeadSHA: commitSha,
@@ -162,7 +168,10 @@ func (g GH) GetLastActionState(t testing.TB, ctx context.Context, owner, repo, t
 func (g GH) GetActionState(t testing.TB, ctx context.Context, owner, repo, token string, runID int64) (string, string, error) {
 	ts := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
 	tc := oauth2.NewClient(ctx, ts)
-	client := github.NewClient(tc)
+	client, err := github.NewClient(github.WithHTTPClient(tc))
+	if err != nil {
+		return "", "", fmt.Errorf("failed to create github client: %w", err)
+	}
 
 	run, _, err := client.Actions.GetWorkflowRunByID(ctx, owner, repo, runID)
 	if err != nil {
@@ -185,7 +194,10 @@ func (g GH) GetActionState(t testing.TB, ctx context.Context, owner, repo, token
 func (g GH) GetBuildLogs(t testing.TB, ctx context.Context, owner, repo, token string, runID int64) (string, error) {
 	ts := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
 	tc := oauth2.NewClient(ctx, ts)
-	client := github.NewClient(tc)
+	client, err := github.NewClient(github.WithHTTPClient(tc))
+	if err != nil {
+		return "", fmt.Errorf("failed to create github client: %w", err)
+	}
 
 	listJobsOpts := &github.ListWorkflowJobsOptions{
 		ListOptions: github.ListOptions{PerPage: 10},

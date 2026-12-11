@@ -480,6 +480,31 @@ If you previously enabled the dry-run variables `required_ingress_rules_app_infr
 
 after creating new projects add their project numbers to the variable `app_infra_target_project_numbers` in step 1-org, commit the change and push the change to the code repository.
 
+## GKE deployment Firewall configuration
+
+The Terraform Example Foundation has a deny all egress policy in place and to allow the GKE cluster nodes interaction it is necessary to add firewall rules to the network where the cluster is created.
+
+The following firewall rules should be deployed to the network firewall policy to govern Google Kubernetes Engine (GKE) egress traffic. Logging is enabled for all rules to ensure network traffic observability.
+
+### 1. GKE Master Control Plane Egress (Priority: 1100)
+*   **Rule Name:** `fw-<business_unit>-svpc-1100-e-a-allow-gke-master-tcp-443-10250`
+*   **Direction:** Egress
+*   **Action:** Allow
+*   **Target/Destination:** Dynamically targets the private Master IPv4 CIDR blocks of the deployed GKE clusters.
+*   **Allowed Traffic:**
+    *   TCP: `443` (HTTPS API access)
+    *   TCP: `10250` (Kubelet API access)
+*   **Description:** This rule permits traffic leaving the GKE worker nodes destined for the private GKE master control planes, which is required for normal cluster operations, node registration, and health monitoring.
+
+### 2. GKE Intra-Cluster Egress (Priority: 1200)
+*   **Rule Name:** `fw-<business_unit>-svpc-1200-e-a-allow-gke-cluster-internal`
+*   **Direction:** Egress
+*   **Action:** Allow
+*   **Target/Destination:** Dynamically targets the aggregated Cluster (Pod) IPv4 CIDRs and Services IPv4 CIDRs of the deployed GKE clusters.
+*   **Allowed Traffic:**
+    *   TCP: `53` (DNS), `80` (HTTP), `5432` (PostgreSQL), `8080` (HTTP Alt)
+    *   UDP: `53` (DNS)
+*   **Description:** This rule enables essential intra-cluster communication across worker nodes. It allows GKE pods and services to communicate with each other, supporting internal DNS resolution (CoreDNS) and standard application ports.
 
 ## Network Connectivity Center (NCC) post-deployment configuration
 

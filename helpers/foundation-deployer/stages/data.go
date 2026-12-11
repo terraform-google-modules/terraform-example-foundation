@@ -15,6 +15,7 @@
 package stages
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -417,6 +418,7 @@ type UniverseTfvars struct {
 }
 
 func GetBootstrapStepOutputs(t testing.TB, foundationPath string, buildType string) BootstrapOutputs {
+	ctx := context.Background()
 	options := &terraform.Options{
 		TerraformDir: filepath.Join(foundationPath, "0-bootstrap"),
 		Logger:       logger.Discard,
@@ -428,28 +430,29 @@ func GetBootstrapStepOutputs(t testing.TB, foundationPath string, buildType stri
 	}
 
 	return BootstrapOutputs{
-		CICDProject:               terraform.Output(t, options, cicdProjectIDOutput),
-		RemoteStateBucket:         terraform.Output(t, options, "gcs_bucket_tfstate"),
-		RemoteStateBucketProjects: terraform.Output(t, options, "projects_gcs_bucket_tfstate"),
-		DefaultRegion:             terraform.OutputMap(t, options, "common_config")["default_region"],
-		NetworkSA:                 terraform.Output(t, options, "networks_step_terraform_service_account_email"),
-		ProjectsSA:                terraform.Output(t, options, "projects_step_terraform_service_account_email"),
-		EnvsSA:                    terraform.Output(t, options, "environment_step_terraform_service_account_email"),
-		OrgSA:                     terraform.Output(t, options, "organization_step_terraform_service_account_email"),
-		BootstrapSA:               terraform.Output(t, options, "bootstrap_step_terraform_service_account_email"),
-		RequiredGroups:            terraform.OutputMap(t, options, "required_groups"),
+		CICDProject:               terraform.OutputContext(t, ctx, options, cicdProjectIDOutput),
+		RemoteStateBucket:         terraform.OutputContext(t, ctx, options, "gcs_bucket_tfstate"),
+		RemoteStateBucketProjects: terraform.OutputContext(t, ctx, options, "projects_gcs_bucket_tfstate"),
+		DefaultRegion:             terraform.OutputMapContext(t, ctx, options, "common_config")["default_region"],
+		NetworkSA:                 terraform.OutputContext(t, ctx, options, "networks_step_terraform_service_account_email"),
+		ProjectsSA:                terraform.OutputContext(t, ctx, options, "projects_step_terraform_service_account_email"),
+		EnvsSA:                    terraform.OutputContext(t, ctx, options, "environment_step_terraform_service_account_email"),
+		OrgSA:                     terraform.OutputContext(t, ctx, options, "organization_step_terraform_service_account_email"),
+		BootstrapSA:               terraform.OutputContext(t, ctx, options, "bootstrap_step_terraform_service_account_email"),
+		RequiredGroups:            terraform.OutputMapContext(t, ctx, options, "required_groups"),
 	}
 }
 
 func GetInfraPipelineOutputs(t testing.TB, checkoutPath, workspace string) InfraPipelineOutputs {
+	ctx := context.Background()
 	options := &terraform.Options{
 		TerraformDir: filepath.Join(checkoutPath, "gcp-projects", "business_unit_1", "shared"),
 		Logger:       logger.Discard,
 		NoColor:      true,
 	}
 
-	cicdProj := terraform.Output(t, options, "cicd_project_id")
-	cbProj := terraform.Output(t, options, "cloudbuild_project_id")
+	cicdProj := terraform.OutputContext(t, ctx, options, "cicd_project_id")
+	cbProj := terraform.OutputContext(t, ctx, options, "cloudbuild_project_id")
 	if cicdProj == "" {
 		cicdProj = cbProj
 	}
@@ -461,11 +464,11 @@ func GetInfraPipelineOutputs(t testing.TB, checkoutPath, workspace string) Infra
 	return InfraPipelineOutputs{
 		InfraPipeProj:                infraPipeProj,
 		CICDProjectID:                cicdProj,
-		DefaultRegion:                terraform.Output(t, options, "default_region"),
-		TerraformSA:                  terraform.OutputMap(t, options, "terraform_service_accounts")["bu1-example-app"],
-		StateBucket:                  terraform.OutputMap(t, options, "state_buckets")["bu1-example-app"],
-		ImageName:                    terraform.Output(t, options, "image_name"),
-		BootstrapCloudbuildProjectID: terraform.Output(t, options, "bootstrap_cloudbuild_project_id"),
+		DefaultRegion:                terraform.OutputContext(t, ctx, options, "default_region"),
+		TerraformSA:                  terraform.OutputMapContext(t, ctx, options, "terraform_service_accounts")["bu1-example-app"],
+		StateBucket:                  terraform.OutputMapContext(t, ctx, options, "state_buckets")["bu1-example-app"],
+		ImageName:                    terraform.OutputContext(t, ctx, options, "image_name"),
+		BootstrapCloudbuildProjectID: terraform.OutputContext(t, ctx, options, "bootstrap_cloudbuild_project_id"),
 	}
 }
 

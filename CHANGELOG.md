@@ -1,5 +1,31 @@
 # Changelog
 
+## [8.0.0](https://github.com/terraform-google-modules/terraform-example-foundation/compare/v7.0.0...v8.0.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* unite dependency bumps - follow up ([#1568](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1568))
+* add support to GitHub, GitLab and local deployment for 4-projects and 5-app-infra ([#1553](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1553))
+* Add support for other google universes ([#1528](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1528))
+
+### Features
+
+* add GKE firewall configuration instructions on step 4-preojects ([#1562](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1562)) ([87ba050](https://github.com/terraform-google-modules/terraform-example-foundation/commit/87ba0508a3accd73bb255b6f1598e052bbc88d64))
+* Add support for other google universes ([#1528](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1528)) ([8a2225b](https://github.com/terraform-google-modules/terraform-example-foundation/commit/8a2225b460ba75748991d9c32da5a3414a08d6e8))
+* add support to GitHub, GitLab and local deployment for 4-projects and 5-app-infra ([#1553](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1553)) ([77d2994](https://github.com/terraform-google-modules/terraform-example-foundation/commit/77d2994d5cfb0ce4c5c2c150d047a079fd31bf79))
+* additional configuration for 4-projects ([#1557](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1557)) ([cdd8c82](https://github.com/terraform-google-modules/terraform-example-foundation/commit/cdd8c8234d881035f0382f7908abe91eaf06220f))
+* unite dependency bumps - follow up ([#1568](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1568)) ([e275a39](https://github.com/terraform-google-modules/terraform-example-foundation/commit/e275a3964543659b046f2d1f121e6d5f61f753d7))
+* unite dependency bumps ([#1551](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1551)) ([39a543f](https://github.com/terraform-google-modules/terraform-example-foundation/commit/39a543f8fec0c769b74e87849102f89960eff259))
+* unite dependency bumps ([#1559](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1559)) ([6d4d23f](https://github.com/terraform-google-modules/terraform-example-foundation/commit/6d4d23f23233c0abee909d47dc5481df19b9aabd))
+
+
+### Bug Fixes
+
+* add variable to include projects in the App Infra pipeline ingress rule ([#1540](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1540)) ([de6be67](https://github.com/terraform-google-modules/terraform-example-foundation/commit/de6be673f7ce19f76e64d13f40dd2392db84a68b))
+* list required NCC roles for accepting new spokes ([#1537](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1537)) ([3fbc5dc](https://github.com/terraform-google-modules/terraform-example-foundation/commit/3fbc5dca886411a90405b6ae791a1eeab9fdefa9))
+* **networks:** support single-environment deployments in hub-and-spoke shared env ([#1533](https://github.com/terraform-google-modules/terraform-example-foundation/issues/1533)) ([604ccae](https://github.com/terraform-google-modules/terraform-example-foundation/commit/604ccae37fab20571dc65d57a6ff949b91d4143f))
+
 ## [7.0.0](https://github.com/terraform-google-modules/terraform-example-foundation/compare/v6.0.0...v7.0.0) (2026-10-06)
 
 

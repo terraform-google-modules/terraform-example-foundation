@@ -68,7 +68,7 @@ resource "random_string" "suffix" {
 
 module "gcp_projects_state_bucket" {
   source  = "terraform-google-modules/cloud-storage/google//modules/simple_bucket"
-  version = "~> 12.0"
+  version = "~> 12.4"
 
   name          = "${var.bucket_prefix}-${replace(module.seed_bootstrap.seed_project_id, ":", "-")}-gcp-projects-tfstate"
   project_id    = module.seed_bootstrap.seed_project_id
@@ -84,7 +84,7 @@ module "gcp_projects_state_bucket" {
 
 module "tf_source" {
   source  = "terraform-google-modules/bootstrap/google//modules/tf_cloudbuild_source"
-  version = "~> 13.0"
+  version = "~> 13.1"
 
   org_id                = var.org_id
   folder_id             = google_folder.bootstrap.id
@@ -166,7 +166,7 @@ module "tf_private_pool" {
 
 module "tf_cloud_builder" {
   source  = "terraform-google-modules/bootstrap/google//modules/tf_cloudbuild_builder"
-  version = "~> 13.0"
+  version = "~> 13.1"
 
   project_id                   = module.tf_source.cloudbuild_project_id
   dockerfile_repo_uri          = module.tf_source.csr_repos[local.cloudbuilder_repo].url
@@ -186,7 +186,7 @@ module "tf_cloud_builder" {
 
 module "bootstrap_csr_repo" {
   source  = "terraform-google-modules/gcloud/google"
-  version = "~> 4.0"
+  version = "~> 4.1"
   upgrade = false
 
   create_cmd_entrypoint = "${path.module}/scripts/push-to-repo.sh"
@@ -204,7 +204,7 @@ resource "time_sleep" "cloud_builder" {
 
 module "build_terraform_image" {
   source  = "terraform-google-modules/gcloud/google"
-  version = "~> 4.0"
+  version = "~> 4.1"
   upgrade = false
 
   create_cmd_triggers = {
@@ -220,7 +220,7 @@ module "build_terraform_image" {
 
 module "tf_workspace" {
   source   = "terraform-google-modules/bootstrap/google//modules/tf_cloudbuild_workspace"
-  version  = "~> 13.0"
+  version  = "~> 13.1"
   for_each = local.granular_sa
 
   project_id                = module.tf_source.cloudbuild_project_id

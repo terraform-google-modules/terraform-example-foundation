@@ -108,7 +108,7 @@ resource "google_storage_bucket" "cloudbuild_bucket" {
 
 module "tf_workspace" {
   source  = "terraform-google-modules/bootstrap/google//modules/tf_cloudbuild_workspace"
-  version = "~> 13.0"
+  version = "~> 13.1"
 
   for_each = toset(var.app_infra_repos)
 
@@ -262,7 +262,7 @@ resource "time_sleep" "wait_iam_propagation" {
 
 module "build_confidential_space_image" {
   source  = "terraform-google-modules/gcloud/google"
-  version = "~> 4.0"
+  version = "~> 4.1"
 
   upgrade           = false
   module_depends_on = [time_sleep.wait_iam_propagation]

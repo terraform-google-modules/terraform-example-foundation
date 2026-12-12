@@ -15,12 +15,12 @@
  */
 
 terraform {
-  required_version = ">= 0.13"
+  required_version = ">= 1.3"
   required_providers {
 
     google = {
       source  = "hashicorp/google"
-      version = ">= 4.3.0, < 8.13"
+      version = ">= 4.3.0, < 9"
     }
 
     kubernetes = {
@@ -38,4 +38,3 @@ terraform {
     module_name = "blueprints/terraform/terraform-google-tf-cloud-agents:tfc-agent-gke/v7.0.0"
   }
 }
-

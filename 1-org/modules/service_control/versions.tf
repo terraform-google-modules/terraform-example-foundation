@@ -15,7 +15,7 @@
  */
 
 terraform {
-  required_version = ">= 0.13"
+  required_version = ">= 1.3"
   required_providers {
     google = {
       // version 6.26.0 removed because of the bug https://github.com/hashicorp/terraform-provider-google/issues/21950

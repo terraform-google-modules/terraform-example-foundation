@@ -127,7 +127,7 @@ locals {
 
 module "shared_vpc" {
   source  = "terraform-google-modules/network/google//modules/foundation/network"
-  version = "~> 18.2"
+  version = "~> 18.4"
 
   project_id                 = local.net_hub_project_id
   vpc_name                   = "svpc-hub"

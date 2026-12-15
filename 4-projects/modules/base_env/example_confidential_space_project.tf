@@ -109,7 +109,7 @@ module "confidential_space_project" {
 
 module "confidential_space_network" {
   source  = "terraform-google-modules/network/google"
-  version = "~> 18.2"
+  version = "~> 18.4"
   count   = var.enable_confidential_space ? 1 : 0
 
   project_id                             = module.confidential_space_project[0].project_id
@@ -131,7 +131,7 @@ module "confidential_space_network" {
 
 module "confidential_space_psc" {
   source  = "terraform-google-modules/network/google//modules/private-service-connect"
-  version = "~> 18.2"
+  version = "~> 18.4"
   count   = var.enable_confidential_space ? 1 : 0
 
   project_id                 = module.confidential_space_project[0].project_id
@@ -175,7 +175,7 @@ resource "google_tags_tag_value" "firewall_tag_value_conf_space" {
 
 module "confidential_space_firewall_rules" {
   source  = "terraform-google-modules/network/google//modules/network-firewall-policy"
-  version = "~> 18.0"
+  version = "~> 18.4"
   count   = var.enable_confidential_space ? 1 : 0
 
   project_id  = module.confidential_space_project[0].project_id

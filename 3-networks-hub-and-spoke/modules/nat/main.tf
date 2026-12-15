@@ -45,7 +45,7 @@ resource "google_compute_address" "nat_external_addresses" {
 
 module "cloud_router" {
   source   = "terraform-google-modules/cloud-router/google"
-  version  = "~> 9.0"
+  version  = "~> 9.1"
   for_each = local.nat_regions
 
   name       = "cr-${var.resource_code}-${var.vpc_name}-${each.key}-nat-router"

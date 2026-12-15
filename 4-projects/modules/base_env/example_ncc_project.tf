@@ -51,7 +51,7 @@ module "ncc_project" {
 
 module "sample_ncc_vpc" {
   source  = "terraform-google-modules/network/google//modules/foundation/network"
-  version = "~> 18.2"
+  version = "~> 18.4"
 
   project_id      = module.ncc_project.project_id
   vpc_name        = "sample-spoke"

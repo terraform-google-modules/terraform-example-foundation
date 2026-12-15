@@ -20,7 +20,7 @@ locals {
 
 module "routers" {
   source  = "terraform-google-modules/cloud-router/google"
-  version = "~> 9.0"
+  version = "~> 9.1"
 
   for_each = var.router_config.routers
 

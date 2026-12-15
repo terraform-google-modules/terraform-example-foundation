@@ -40,7 +40,7 @@ data "google_secret_manager_secret_version" "psk" {
 
 module "vpn_ha" {
   source  = "terraform-google-modules/vpn/google//modules/vpn_ha"
-  version = "~> 7.0"
+  version = "~> 7.1"
 
   for_each = var.ha_vpn_config.gateways
 
